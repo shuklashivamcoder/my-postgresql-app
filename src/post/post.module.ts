@@ -6,9 +6,15 @@ import { Post } from './entity/post.entity';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
 import { CommentModule } from 'src/comment/comment.module';
+import { CacheModule } from '@nestjs/cache-manager';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Post]), JwtModule.registerAsync({
+  imports: [
+    CacheModule.register({
+      ttl: 5,
+      max: 100
+    }),
+    TypeOrmModule.forFeature([Post]), JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (config: ConfigService) =>({

@@ -1,4 +1,4 @@
-import { Body, Controller, Post, UseGuards, UseInterceptors, Get, Query, Req, Param, Put, Delete } from '@nestjs/common';
+import { Body, Controller, Post, UseGuards, UseInterceptors, Get, Query, Req, Param, Put, Delete} from '@nestjs/common';
 import { PostService } from './post.service';
 import { CreatePostDto } from './dto/post.dto';
 import { logginInterceptor } from 'src/interceptor/logging.interceptor';
@@ -6,12 +6,13 @@ import { ResponseInterceptor } from 'src/interceptor/response.interceptor';
 import { Roles } from 'guard/roles.decorator';
 import { ApiBearerAuth, ApiOperation, ApiQuery } from '@nestjs/swagger';
 import { UpdatePostDto } from './dto/update-post.dto';
+import { CacheInterceptor } from '@nestjs/cache-manager';
 
 
 @Controller('post')
-@UseInterceptors(logginInterceptor, ResponseInterceptor)
+@UseInterceptors(CacheInterceptor, logginInterceptor, ResponseInterceptor)
 export class PostController {
-  constructor(private readonly postService: PostService) { }
+  constructor(private readonly postService: PostService) {}
 
   @ApiQuery({ name: 'page', required: false, type: Number })
   @ApiQuery({ name: 'limit', required: false, type: Number })

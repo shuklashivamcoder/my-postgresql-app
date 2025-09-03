@@ -80,10 +80,11 @@ import { Roles } from 'guard/roles.decorator';
 import { ApiBearerAuth, ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { responserolesdto } from './dto/login.dto';
 import { createrefreshtokendto } from './dto/refreshtoken.dto';
+import { CacheInterceptor } from '@nestjs/cache-manager';
 
 @ApiTags('Roles')  // 👈 groups endpoints in Swagger UI
 @Controller('roles')
-@UseInterceptors(logginInterceptor, ResponseInterceptor)
+@UseInterceptors(CacheInterceptor, logginInterceptor, ResponseInterceptor)
 export class RolesController {
   constructor(private readonly rolesService: RolesService) {}
 

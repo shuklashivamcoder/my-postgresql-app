@@ -5,11 +5,16 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { roles } from './entity/roles.entity';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { CacheModule } from '@nestjs/cache-manager';
 
 
 
 @Module({
-  imports: [TypeOrmModule.forFeature([roles]), ConfigModule.forRoot(), JwtModule.registerAsync({
+  imports: [ CacheModule.register({
+    ttl: 5,
+    max: 100
+  }),
+    TypeOrmModule.forFeature([roles]), ConfigModule.forRoot(), JwtModule.registerAsync({
     imports: [ConfigModule],
     inject: [ConfigService],
     useFactory: (config: ConfigService) =>({
